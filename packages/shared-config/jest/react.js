@@ -9,7 +9,7 @@ export default {
 	testEnvironment: "jsdom",
 	setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
 	transform: {
-		"^.+\\.(ts|tsx)$": ["ts-jest", { tsconfig: "<rootDir>/tsconfig.app.json" }],
+		"^.+\\.(ts|tsx)$": ["ts-jest", { tsconfig: "<rootDir>/tsconfig.app.json", useESM: true }],
 	},
 	extensionsToTreatAsEsm: [".ts", ".tsx"],
 	
