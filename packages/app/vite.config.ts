@@ -1,5 +1,5 @@
 /// <reference types="vitest/config" />
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, loadEnv, type ProxyOptions } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => {
 		}
 	}
 });
-const getProxy = (mode: string) => {
+const getProxy = (mode: string): Record<string, ProxyOptions> => {
 	const env = loadEnv(mode, "../../", "");
 	if (env.VITE_SITE_NAME && env.VITE_SITE_PORT) {
 		return {
