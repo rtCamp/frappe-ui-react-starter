@@ -1,6 +1,9 @@
 import type { StorybookConfig } from '@storybook/react-vite'
 import { mergeConfig } from 'vite'
 import path from 'path'
+import { fileURLToPath } from 'url'
+
+const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const config: StorybookConfig = {
     stories: [
@@ -22,7 +25,7 @@ const config: StorybookConfig = {
         return mergeConfig(config, {
             resolve: {
                 alias: {
-                    '@frappe-ui-react-starter/design-system': path.resolve(__dirname, '../../design-system/src'),
+                    '@frappe-ui-react-starter/design-system': path.resolve(dirname, '../../design-system/src'),
                 },
             },
             
